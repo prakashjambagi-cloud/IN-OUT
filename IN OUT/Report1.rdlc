@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition"
+        xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+	<DataSources>
+		<DataSource Name="DummyDataSource">
+			<ConnectionProperties>
+				<DataProvider>System.Data.DataSet</DataProvider>
+				<ConnectString />
+			</ConnectionProperties>
+			<rd:DataSourceID>{9E2D3F6B-8F4A-4A72-AB7D-7C43B5D9F81F}</rd:DataSourceID>
+		</DataSource>
+	</DataSources>
+
+	<DataSets>
+		<DataSet Name="InwardDataSet">
+			<Fields>
+				<Field Name="SrNo">
+					<DataField>SrNo</DataField>
+					<rd:TypeName>System.Int32</rd:TypeName>
+				</Field>
+				<Field Name="Date">
+					<DataField>Date</DataField>
+					<rd:TypeName>System.DateTime</rd:TypeName>
+				</Field>
+				<Field Name="ChallanNo">
+					<DataField>ChallanNo</DataField>
+					<rd:TypeName>System.String</rd:TypeName>
+				</Field>
+				<Field Name="Qty">
+					<DataField>Qty</DataField>
+					<rd:TypeName>System.Int32</rd:TypeName>
+				</Field>
+			</Fields>
+			<Query>
+				<DataSourceName>DummyDataSource</DataSourceName>
+				<CommandText />
+			</Query>
+		</DataSet>
+	</DataSets>
+
+	<Body>
+		<ReportItems>
+			<!-- Report Title -->
+			<Textbox Name="Title">
+				<CanGrow>true</CanGrow>
+				<KeepTogether>true</KeepTogether>
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>Inward Stock Report</Value>
+								<Style>
+									<FontSize>14pt</FontSize>
+									<FontWeight>Bold</FontWeight>
+								</Style>
+							</TextRun>
+						</TextRuns>
+						<Style/>
+					</Paragraph>
+				</Paragraphs>
+				<Top>0.2in</Top>
+				<Left>0in</Left>
+				<Height>0.3in</Height>
+				<Width>7in</Width>
+				<ZIndex>1</ZIndex>
+				<Style>
+					<TextAlign>Center</TextAlign>
+				</Style>
+			</Textbox>
+
+			<!-- Job Name Label -->
+			<Textbox Name="JobNameLabel">
+				<CanGrow>true</CanGrow>
+				<KeepTogether>true</KeepTogether>
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>Job Name:</Value>
+								<Style>
+									<FontWeight>Bold</FontWeight>
+								</Style>
+							</TextRun>
+						</TextRuns>
+						<Style/>
+					</Paragraph>
+				</Paragraphs>
+				<Top>0.6in</Top>
+				<Left>0in</Left>
+				<Height>0.25in</Height>
+				<Width>1in</Width>
+				<ZIndex>2</ZIndex>
+			</Textbox>
+
+			<!-- Job Name Value -->
+			<Textbox Name="JobNameValue">
+				<CanGrow>true</CanGrow>
+				<KeepTogether>true</KeepTogether>
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>=Parameters!JobName.Value</Value>
+							</TextRun>
+						</TextRuns>
+						<Style/>
+					</Paragraph>
+				</Paragraphs>
+				<Top>0.6in</Top>
+				<Left>1.1in</Left>
+				<Height>0.25in</Height>
+				<Width>3in</Width>
+				<ZIndex>3</ZIndex>
+			</Textbox>
+
+			<!-- Date Range Label -->
+			<Textbox Name="DateRangeLabel">
+				<CanGrow>true</CanGrow>
+				<KeepTogether>true</KeepTogether>
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>Period:</Value>
+								<Style>
+									<FontWeight>Bold</FontWeight>
+								</Style>
+							</TextRun>
+						</TextRuns>
+						<Style/>
+					</Paragraph>
+				</Paragraphs>
+				<Top>0.9in</Top>
+				<Left>0in</Left>
+				<Height>0.25in</Height>
+				<Width>1in</Width>
+				<ZIndex>4</ZIndex>
+			</Textbox>
+
+			<!-- Date Range Value -->
+			<Textbox Name="DateRangeValue">
+				<CanGrow>true</CanGrow>
+				<KeepTogether>true</KeepTogether>
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>=Parameters!FromDate.Value &amp; " to " &amp; Parameters!ToDate.Value</Value>
+							</TextRun>
+						</TextRuns>
+						<Style/>
+					</Paragraph>
+				</Paragraphs>
+				<Top>0.9in</Top>
+				<Left>1.1in</Left>
+				<Height>0.25in</Height>
+				<Width>3in</Width>
+				<ZIndex>5</ZIndex>
+			</Textbox>
+
+			<!-- Opening Quantity Label -->
+			<Textbox Name="OpeningQtyLabel">
+				<CanGrow>true</CanGrow>
+				<KeepTogether>true</KeepTogether>
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>Opening Quantity:</Value>
+								<Style>
+									<FontWeight>Bold</FontWeight>
+								</Style>
+							</TextRun>
+						</TextRuns>
+						<Style/>
+					</Paragraph>
+				</Paragraphs>
+				<Top>1.2in</Top>
+				<Left>0in</Left>
+				<Height>0.25in</Height>
+				<Width>1.5in</Width>
+				<ZIndex>6</ZIndex>
+			</Textbox>
+
+			<!-- Opening Quantity Value -->
+			<Textbox Name="OpeningQtyValue">
+				<CanGrow>true</CanGrow>
+				<KeepTogether>true</KeepTogether>
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>=Parameters!OpeningQty.Value</Value>
+							</TextRun>
+						</TextRuns>
+						<Style/>
+					</Paragraph>
+				</Paragraphs>
+				<Top>1.2in</Top>
+				<Left>1.6in</Left>
+				<Height>0.25in</Height>
+				<Width>1in</Width>
+				<ZIndex>7</ZIndex>
+			</Textbox>
+
+			<!-- Inward Tablix -->
+			<Tablix Name="InwardTablix">
+				<TablixBody>
+					<TablixColumns>
+						<TablixColumn>
+							<Width>0.5in</Width>
+						</TablixColumn>
+						<TablixColumn>
+							<Width>1.5in</Width>
+						</TablixColumn>
+						<TablixColumn>
+							<Width>2in</Width>
+						</TablixColumn>
+						<TablixColumn>
+							<Width>1in</Width>
+						</TablixColumn>
+					</TablixColumns>
+
+					<TablixRows>
+						<!-- Header -->
+						<TablixRow>
+							<Height>0.3in</Height>
+							<TablixCells>
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="Hdr_SrNo">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>Sr No</Value>
+														</TextRun>
+													</TextRuns>
+													<Style/>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<FontWeight>Bold</FontWeight>
+												<TextAlign>Center</TextAlign>
+												<Border>
+													<Style>Solid</Style>
+												</Border>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<!-- Date Header -->
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="Hdr_Date">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>Date</Value>
+														</TextRun>
+													</TextRuns>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<FontWeight>Bold</FontWeight>
+												<TextAlign>Center</TextAlign>
+												<Border>
+													<Style>Solid</Style>
+												</Border>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<!-- Challan Header -->
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="Hdr_ChallanNo">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>Challan No</Value>
+														</TextRun>
+													</TextRuns>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<FontWeight>Bold</FontWeight>
+												<TextAlign>Center</TextAlign>
+												<Border>
+													<Style>Solid</Style>
+												</Border>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<!-- Qty Header -->
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="Hdr_Qty">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>Qty</Value>
+														</TextRun>
+													</TextRuns>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<FontWeight>Bold</FontWeight>
+												<TextAlign>Right</TextAlign>
+												<Border>
+													<Style>Solid</Style>
+												</Border>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+							</TablixCells>
+						</TablixRow>
+
+						<!-- Details row will be similar, also using <Border> instead of <BorderStyle> -->
+					</TablixRows>
+				</TablixBody>
+
+				<TablixColumnHierarchy>
+					<TablixMembers>
+						<TablixMember/>
+						<TablixMember/>
+						<TablixMember/>
+						<TablixMember/>
+					</TablixMembers>
+				</TablixColumnHierarchy>
+				<TablixRowHierarchy>
+					<TablixMembers>
+						<TablixMember/>
+						<TablixMember/>
+						<TablixMember/>
+					</TablixMembers>
+				</TablixRowHierarchy>
+
+				<DataSetName>InwardDataSet</DataSetName>
+			</Tablix>
+		</ReportItems>
+		<Height>4in</Height>
+	</Body>
+
+	<Width>7in</Width>
+	<Page>
+		<PageHeight>11in</PageHeight>
+		<PageWidth>8.5in</PageWidth>
+		<LeftMargin>1in</LeftMargin>
+		<RightMargin>1in</RightMargin>
+		<TopMargin>1in</TopMargin>
+		<BottomMargin>1in</BottomMargin>
+	</Page>
+
+	<ReportParameters>
+		<ReportParameter Name="JobName">
+			<DataType>String</DataType>
+			<Prompt>Job Name</Prompt>
+		</ReportParameter>
+		<ReportParameter Name="FromDate">
+			<DataType>DateTime</DataType>
+			<Prompt>From Date</Prompt>
+		</ReportParameter>
+		<ReportParameter Name="ToDate">
+			<DataType>DateTime</DataType>
+			<Prompt>To Date</Prompt>
+		</ReportParameter>
+		<ReportParameter Name="OpeningQty">
+			<DataType>Integer</DataType>
+			<Prompt>Opening Quantity</Prompt>
+		</ReportParameter>
+	</ReportParameters>
+
+	<AutoRefresh>0</AutoRefresh>
+</Report>
